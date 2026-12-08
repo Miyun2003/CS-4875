@@ -1,6 +1,8 @@
+
 import 'package:cet/screens/calendar_tab.dart';
 import 'package:cet/screens/home_tab.dart';
 import 'package:cet/screens/items_tab.dart';
+import 'package:cet/screens/settings_tab.dart';
 import 'package:flutter/material.dart';
 
 class MainNavigation extends StatefulWidget {
@@ -13,28 +15,39 @@ class MainNavigation extends StatefulWidget {
 class _MainNavigationState extends State<MainNavigation> {
   int _currentIndex = 0;
 
-  // Placeholder screens for your 4 tabs
   final List<Widget> _screens = [
     const HomeTab(),
     const CalendarTab(),
     const ItemsTab(),
-    const Center(child: Text('Settings Screen', style: TextStyle(fontSize: 24))),
+    const SettingsTab(),
   ];
 
   @override
   Widget build(BuildContext context) {
+    // Get the current application theme
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Scaffold(
+      backgroundColor: colorScheme.surface,
+
       body: _screens[_currentIndex],
+
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
+
         onTap: (index) {
           setState(() {
             _currentIndex = index;
           });
         },
+
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.green.shade800,
-        unselectedItemColor: Colors.grey,
+
+        // Automatically adapt to Light and Dark mode
+        backgroundColor: colorScheme.surface,
+        selectedItemColor: colorScheme.primary,
+        unselectedItemColor: colorScheme.onSurfaceVariant,
+
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),

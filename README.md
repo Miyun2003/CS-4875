@@ -7,6 +7,26 @@
 3. For access to the Android Emulator and SDK, install Android Studio at [developer.android.com/studio](https://developer.android.com/studio).
 4. In the terminal, run `flutter doctor` to see if any dependencies or licenses are missing.
 
+
+## Accessing the GitHub Repo
+
+1. In a new terminal run:
+```bash
+git clone https://github.com/Miyun2003/CS-4875.git
+```
+
+2. Search for the `FreshGuard` folder and open it in VS Code
+
+3. Make sure you're in the main branch by running this in the terminal:
+```bash
+git checkout main
+```
+
+4. Pull the changes from the main branch by running this in your terminal:
+```bash
+git pull origin main
+```
+
 ## Getting the Project to Run
 
 > **Note:** Make sure the `pubspec.yaml` file does not get moved from the `cet` directory.
